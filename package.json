@@ -1,0 +1,17 @@
+{
+  "name": "blog-monorepo",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "dev:back": "pnpm --filter backend dev",
+    "dev:front": "pnpm --filter frontend dev",
+    "build": "pnpm -r build",
+    "start": "pnpm --filter backend start",
+    "lint": "pnpm -r --if-present lint"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}
