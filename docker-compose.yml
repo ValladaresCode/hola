@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+
+  backend:
+    build:
+      context: ./Back_Blog
+      dockerfile: Dockerfile
+    container_name: blog-backend
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build:
+      context: ./Front_Blog
+      dockerfile: Dockerfile
+    container_name: blog-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
